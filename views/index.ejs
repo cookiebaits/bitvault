@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BitVault | Institutional Digital Assets</title>
-<script type="text/javascript" nonce="ff3e200d3c5d46f78c20a7d6db9" src="//local.adguard.org?ts=1780376426550&amp;type=content-script&amp;dmn=cdn.discordapp.com&amp;url=https%3A%2F%2Fcdn.discordapp.com%2Fattachments%2F1140374599243141130%2F1511159890813390976%2Fbitvault_captcha.html%3Fex%3D6a1f70d1%26is%3D6a1e1f51%26hm%3D79edae74edfadaa8bc689bdf3871a6c28eaacbcad0df35f9a1728593c3fe7139%26&amp;app=brave.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=0"></script><script type="text/javascript" nonce="ff3e200d3c5d46f78c20a7d6db9" src="//local.adguard.org?ts=1780376426550&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
@@ -1039,7 +1039,7 @@ nav{
             <span>Rate: 1 BTC ≈ <span id="swap-rate">$64,281</span></span>
             <span>Fee: 0.1%</span>
           </div>
-          <button class="btn-execute" onclick="checkAuth('wallet_mgmt')">Execute Trade</button>
+          <button class="btn-execute" onclick="executeSwap()">Execute Trade</button>
         </div>
       </div>
     </div>
@@ -1058,8 +1058,8 @@ nav{
 
     <form onsubmit="handleLogin(event)">
       <div class="form-field">
-        <label class="form-label">Institutional ID</label>
-        <input type="email" class="form-input" id="login-email" placeholder="you@institution.com" required>
+        <label class="form-label">Username</label>
+        <input type="text" class="form-input" id="login-username" placeholder="Username" required>
       </div>
       <div class="form-field">
         <label class="form-label">Security Key</label>
@@ -1115,11 +1115,11 @@ nav{
       <div class="login-logo-icon">&#x1F510;</div>
     </div>
     <h2 class="login-title">Reset Password</h2>
-    <p class="login-sub">Enter your Institutional ID and we&rsquo;ll send reset instructions to your registered email.</p>
+    <p class="login-sub">Enter your Username and we&rsquo;ll send reset instructions to your registered email.</p>
     <form onsubmit="handleForgot(event)">
       <div class="form-field">
-        <label class="form-label">Institutional ID</label>
-        <input type="email" class="form-input" placeholder="you@institution.com" required>
+        <label class="form-label">Username</label>
+        <input type="text" class="form-input" placeholder="Username" required>
       </div>
       <button type="submit" class="btn-login">Send Reset Link</button>
     </form>
@@ -1135,10 +1135,10 @@ nav{
       <div>
         <div class="balance-card">
           <div class="balance-label">Total Assets Under Management</div>
-          <div class="balance-amount">$12,450.00</div>
+          <div class="balance-amount" id="user-balance-usd">$0.00</div>
           <div class="balance-change-row">
             <span class="balance-change up">+3.72%</span>
-            <span class="balance-period">Past 24 hours · 0.193428 BTC</span>
+            <span class="balance-period">Past 24 hours · <span id="user-balance-btc">0.000000 BTC</span></span>
           </div>
           <div class="chart-container">
             <canvas id="portfolioChart"></canvas>
@@ -1183,11 +1183,11 @@ nav{
           <div class="sidebar-card-title">Holdings</div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
             <div style="font-size:14px;font-weight:700">Bitcoin (BTC)</div>
-            <div class="mono" style="font-size:14px;font-weight:500;color:var(--orange)">0.1934 BTC</div>
+            <div class="mono" style="font-size:14px;font-weight:500;color:var(--orange)" id="holdings-btc">0.0000 BTC</div>
           </div>
           <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:20px">
             <span>Current value</span>
-            <span class="mono">$12,450.00</span>
+            <span class="mono" id="holdings-usd">$0.00</span>
           </div>
           <div style="height:4px;background:var(--surface2);border-radius:4px;margin-bottom:20px">
             <div style="width:100%;height:100%;background:var(--orange);border-radius:4px;box-shadow:0 0 12px var(--orange-glow)"></div>
@@ -1227,6 +1227,13 @@ nav{
             <div class="deposit-note">
               ⚠ Only send Bitcoin (BTC) to this address. Sending any other asset will result in permanent loss.
             </div>
+            <div style="margin-top: 20px;">
+                <label class="wd-label">Simulate Receive (BTC)</label>
+                <div style="display:flex; gap:10px;">
+                    <input type="number" class="wd-input" id="simulate-receive-amt" placeholder="0.1" style="margin-bottom:0;">
+                    <button class="btn-primary" onclick="simulateReceive()">Simulate</button>
+                </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1236,10 +1243,10 @@ nav{
         <div class="withdraw-form">
           <form onsubmit="handleWithdraw(event)">
             <label class="wd-label">Recipient Address</label>
-            <input type="text" class="wd-input" placeholder="bc1q... or 3...">
+            <input type="text" class="wd-input" id="wd-address" placeholder="bc1q... or 3..." required>
 
             <label class="wd-label">Amount (BTC)</label>
-            <input type="number" class="wd-input" step="0.00001" placeholder="0.00000" id="wd-amount" oninput="calcWdFee()">
+            <input type="number" class="wd-input" step="0.00001" placeholder="0.00000" id="wd-amount" oninput="calcWdFee()" required>
 
             <div class="wd-fee-row"><span>Network fee (~10 sat/vB)</span><span>≈ 0.00002 BTC</span></div>
             <div class="wd-fee-row"><span>You receive</span><span id="wd-receive">—</span></div>
@@ -1255,24 +1262,55 @@ nav{
 <script>
 let BTC_PRICE = 64281.90;
 let chartInstance = null;
+let currentUser = null;
+
+function escapeHTML(str) {
+    if (!str) return '';
+    return str.toString().replace(/[&<>"']/g, function(m) {
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[m];
+    });
+}
 
 // ── PAGE ROUTING ──
-function showPage(id) {
+async function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   updateNavActive(id);
   window.scrollTo(0,0);
-  if (id === 'wallet') setTimeout(initChart, 80);
+  if (id === 'wallet') {
+      await fetchUserData();
+      setTimeout(initChart, 80);
+  }
 }
-function checkAuth(id) {
-  if (isLoggedIn()) showPage(id);
+
+async function checkAuth(id) {
+  const loggedIn = await isLoggedIn();
+  if (loggedIn) showPage(id);
   else showPage('login');
 }
-function goToVault(tab) {
-  if (isLoggedIn()) { showPage('wallet_mgmt'); switchVaultTab(tab); }
+
+async function goToVault(tab) {
+  const loggedIn = await isLoggedIn();
+  if (loggedIn) { showPage('wallet_mgmt'); switchVaultTab(tab); }
   else showPage('login');
 }
-function isLoggedIn() { return localStorage.getItem('bv_auth') === '1'; }
+
+async function isLoggedIn() {
+  const res = await fetch('/api/me');
+  const data = await res.json();
+  if (data.loggedIn) {
+      currentUser = data.user;
+      renderNav();
+      return true;
+  }
+  return false;
+}
 
 function updateNavActive(id) {
   document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
@@ -1281,53 +1319,47 @@ function updateNavActive(id) {
   if (idx !== undefined) document.querySelectorAll('.nav-link')[idx]?.classList.add('active');
 }
 
+async function fetchUserData() {
+    const res = await fetch('/api/me');
+    const data = await res.json();
+    if (data.loggedIn) {
+        currentUser = data.user;
+        updateUI();
+    }
+}
+
+function updateUI() {
+    if (!currentUser) return;
+    const balanceBtc = currentUser.btc_balance;
+    const balanceUsd = balanceBtc * BTC_PRICE;
+
+    document.getElementById('user-balance-usd').textContent = '$' + balanceUsd.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    document.getElementById('user-balance-btc').textContent = balanceBtc.toFixed(6) + ' BTC';
+    document.getElementById('holdings-btc').textContent = balanceBtc.toFixed(4) + ' BTC';
+    document.getElementById('holdings-usd').textContent = '$' + balanceUsd.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+    buildTxHistory();
+}
+
 // ── AUTH ──
 const CAPTCHA_CHALLENGES = [
-  {
-    prompt: 'Select all tiles that contain a <strong>🍕 Pizza</strong>',
-    emoji: ['🍕','🌮','🍕','🍔','🍕','🌭','🥗','🍕','🍟'],
-    target: '🍕'
-  },
-  {
-    prompt: 'Select all tiles that contain a <strong>🐶 Dog</strong>',
-    emoji: ['🐱','🐶','🐭','🐶','🦊','🐶','🐻','🐼','🦁'],
-    target: '🐶'
-  },
-  {
-    prompt: 'Select all tiles that contain a <strong>🚗 Car</strong>',
-    emoji: ['🚗','✈️','🚗','🚢','🚗','🚁','🚂','🚗','🛸'],
-    target: '🚗'
-  },
-  {
-    prompt: 'Select all tiles that contain a <strong>⭐ Star</strong>',
-    emoji: ['🌙','⭐','☀️','⭐','🌈','⭐','❄️','🌊','⭐'],
-    target: '⭐'
-  },
-  {
-    prompt: 'Select all tiles that contain a <strong>🍎 Apple</strong>',
-    emoji: ['🍎','🍊','🍎','🍋','🍇','🍎','🍓','🍎','🍑'],
-    target: '🍎'
-  },
-  {
-    prompt: 'Select all tiles that contain a <strong>₿ Bitcoin</strong>',
-    emoji: ['₿','💎','₿','💰','🪙','₿','💳','💵','₿'],
-    target: '₿'
-  },
-  {
-    prompt: 'Select all tiles that contain a <strong>🔒 Lock</strong>',
-    emoji: ['🔑','🔒','🗝️','🔒','🛡️','🔒','⚔️','🔐','🔒'],
-    target: '🔒'
-  },
+  { prompt: 'Select all tiles that contain a <strong>🍕 Pizza</strong>', emoji: ['🍕','🌮','🍕','🍔','🍕','🌭','🥗','🍕','🍟'], target: '🍕' },
+  { prompt: 'Select all tiles that contain a <strong>🐶 Dog</strong>', emoji: ['🐱','🐶','🐭','🐶','🦊','🐶','🐻','🐼','🦁'], target: '🐶' },
+  { prompt: 'Select all tiles that contain a <strong>🚗 Car</strong>', emoji: ['🚗','✈️','🚗','🚢','🚗','🚁','🚂','🚗','🛸'], target: '🚗' },
+  { prompt: 'Select all tiles that contain a <strong>⭐ Star</strong>', emoji: ['🌙','⭐','☀️','⭐','🌈','⭐','❄️','🌊','⭐'], target: '⭐' },
+  { prompt: 'Select all tiles that contain a <strong>🍎 Apple</strong>', emoji: ['🍎','🍊','🍎','🍋','🍇','🍎','🍓','🍎','🍑'], target: '🍎' },
+  { prompt: 'Select all tiles that contain a <strong>₿ Bitcoin</strong>', emoji: ['₿','💎','₿','💰','🪙','₿','💳','💵','₿'], target: '₿' },
+  { prompt: 'Select all tiles that contain a <strong>🔒 Lock</strong>', emoji: ['🔑','🔒','🗝️','🔒','🛡️','🔒','⚔️','🔐','🔒'], target: '🔒' },
 ];
 
 let currentChallenge = null;
 let selectedTiles = new Set();
+let loginCredentials = {};
 
 function loadCaptcha() {
   selectedTiles.clear();
   document.getElementById('captcha-error').textContent = '';
   const ch = CAPTCHA_CHALLENGES[Math.floor(Math.random() * CAPTCHA_CHALLENGES.length)];
-  // shuffle emoji
   const emojis = [...ch.emoji].sort(() => Math.random() - 0.5);
   currentChallenge = { ...ch, emojis };
 
@@ -1361,13 +1393,11 @@ function toggleTile(tile, idx) {
 function verifyCaptcha() {
   if (!currentChallenge) return;
   const { emojis, target } = currentChallenge;
-
   const correctIdxs = new Set(emojis.reduce((acc, e, i) => { if (e === target) acc.push(i); return acc; }, []));
   const allCorrect = [...correctIdxs].every(i => selectedTiles.has(i));
   const noWrong = [...selectedTiles].every(i => correctIdxs.has(i));
 
   if (allCorrect && noWrong && selectedTiles.size > 0) {
-    // Animate success then proceed to 2FA
     const grid = document.getElementById('captcha-grid');
     grid.style.opacity = '0.4';
     document.getElementById('captcha-error').style.color = 'var(--green)';
@@ -1383,7 +1413,6 @@ function verifyCaptcha() {
       init2FAInputs();
     }, 700);
   } else {
-    // Shake wrong tiles
     document.querySelectorAll('.captcha-tile').forEach((tile, i) => {
       if (selectedTiles.has(i) && !correctIdxs.has(i)) {
         tile.classList.add('wrong');
@@ -1391,11 +1420,7 @@ function verifyCaptcha() {
       }
     });
     document.getElementById('captcha-error').style.color = 'var(--red)';
-    if (selectedTiles.size === 0) {
-      document.getElementById('captcha-error').textContent = 'Please select at least one tile.';
-    } else {
-      document.getElementById('captcha-error').textContent = 'Incorrect — try again or refresh for a new challenge.';
-    }
+    document.getElementById('captcha-error').textContent = selectedTiles.size === 0 ? 'Please select at least one tile.' : 'Incorrect — try again or refresh for a new challenge.';
   }
 }
 
@@ -1405,37 +1430,55 @@ function showCaptchaStep(show) {
 
 function handleLogin(e) {
   e.preventDefault();
-  // Show CAPTCHA before 2FA
+  loginCredentials = {
+      username: document.getElementById('login-username').value,
+      password: document.getElementById('login-pass').value
+  };
   document.getElementById('login-step1').style.display = 'none';
-  document.getElementById('login-step2').style.display = 'none';
-  document.getElementById('login-forgot').style.display = 'none';
   showCaptchaStep(true);
   loadCaptcha();
 }
+
 function showLoginStep1() {
   document.getElementById('login-step1').style.display = '';
   document.getElementById('login-step2').style.display = 'none';
   document.getElementById('login-forgot').style.display = 'none';
   showCaptchaStep(false);
 }
+
 function showForgot() {
   document.getElementById('login-step1').style.display = 'none';
   document.getElementById('login-step2').style.display = 'none';
   document.getElementById('login-forgot').style.display = '';
 }
+
 function handleForgot(e) {
   e.preventDefault();
   toast('✉', 'Reset link sent — check your email');
   setTimeout(() => showLoginStep1(), 1200);
 }
-function complete2FA() {
+
+async function complete2FA() {
   const digits = [...document.querySelectorAll('.twofa-digit')].map(i => i.value).join('');
   if (digits.length < 6) { toast('⚠', 'Enter all 6 digits'); return; }
-  localStorage.setItem('bv_auth','1');
-  renderNav();
-  showPage('wallet');
-  toast('✓', 'Vault unlocked');
+
+  const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(loginCredentials)
+  });
+  const data = await res.json();
+  if (data.success) {
+      currentUser = data.user;
+      renderNav();
+      showPage('wallet');
+      toast('✓', 'Vault unlocked');
+  } else {
+      toast('⚠', data.error || 'Login failed');
+      showLoginStep1();
+  }
 }
+
 function init2FAInputs() {
   const inputs = [...document.querySelectorAll('.twofa-digit')];
   inputs.forEach((inp, i) => {
@@ -1450,15 +1493,18 @@ function init2FAInputs() {
     };
   });
 }
-function logout() {
-  localStorage.removeItem('bv_auth');
+
+async function logout() {
+  await fetch('/api/logout', { method: 'POST' });
+  currentUser = null;
   renderNav();
   showPage('home');
   toast('↗', 'Disconnected');
 }
+
 function renderNav() {
   const el = document.getElementById('nav-auth');
-  el.innerHTML = isLoggedIn()
+  el.innerHTML = currentUser
     ? `<button class="btn-sm" onclick="logout()">Disconnect</button>`
     : `<button class="btn-primary" onclick="showPage('login')">Connect</button>`;
 }
@@ -1495,6 +1541,24 @@ function calcSwap() {
   document.getElementById('swap-rate').textContent = '$' + BTC_PRICE.toLocaleString();
 }
 
+async function executeSwap() {
+    const val = parseFloat(document.getElementById('swap-in').value) || 1000;
+    const res = await fetch('/api/buy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount_usd: val })
+    });
+    const data = await res.json();
+    if (data.success) {
+        toast('✓', 'Trade Executed');
+        if (document.getElementById('wallet').classList.contains('active')) fetchUserData();
+        else showPage('wallet');
+    } else {
+        toast('⚠', data.error || 'Trade failed');
+        if (res.status === 401) showPage('login');
+    }
+}
+
 // ── WITHDRAW FEE ──
 function calcWdFee() {
   const amt = parseFloat(document.getElementById('wd-amount').value) || 0;
@@ -1502,22 +1566,54 @@ function calcWdFee() {
   const net = Math.max(0, amt - fee);
   document.getElementById('wd-receive').textContent = net > 0 ? net.toFixed(5) + ' BTC' : '—';
 }
-function handleWithdraw(e) {
+
+async function handleWithdraw(e) {
   e.preventDefault();
-  const ref = 'BV-' + Math.random().toString(36).slice(2,6).toUpperCase() + '-' + Math.floor(Math.random()*900000+100000);
-  const panel = document.getElementById('panel-withdraw');
-  panel.innerHTML = `
-    <div style="max-width:480px;text-align:center;padding:20px 0">
-      <div style="width:56px;height:56px;border-radius:16px;background:rgba(245,130,31,0.1);border:1px solid rgba(245,130,31,0.25);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 24px">&#x23F3;</div>
-      <h3 style="font-size:22px;font-weight:700;letter-spacing:-0.5px;margin-bottom:10px">Transfer On Hold</h3>
-      <p style="font-size:14px;color:var(--muted2);line-height:1.7;margin-bottom:28px">Your withdrawal has been received and is under a <strong style="color:var(--text)">24–48 hour security review</strong>. You will be notified once approved and processed.</p>
-      <div style="background:rgba(0,0,0,0.35);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:28px">
-        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Reference Number</div>
-        <div style="font-family:'DM Mono',monospace;font-size:18px;font-weight:600;color:var(--orange)">${ref}</div>
-      </div>
-      <p style="font-size:12px;color:var(--muted)">Keep your reference number for support inquiries.</p>
-    </div>
-  `;
+  const address = document.getElementById('wd-address').value;
+  const amount_btc = parseFloat(document.getElementById('wd-amount').value);
+
+  const res = await fetch('/api/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ address, amount_btc })
+  });
+  const data = await res.json();
+
+  if (data.success) {
+      const ref = 'BV-' + Math.random().toString(36).slice(2,6).toUpperCase() + '-' + Math.floor(Math.random()*900000+100000);
+      const panel = document.getElementById('panel-withdraw');
+      panel.innerHTML = `
+        <div style="max-width:480px;text-align:center;padding:20px 0">
+          <div style="width:56px;height:56px;border-radius:16px;background:rgba(29,186,120,0.1);border:1px solid rgba(29,186,120,0.25);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 24px">✓</div>
+          <h3 style="font-size:22px;font-weight:700;letter-spacing:-0.5px;margin-bottom:10px">Transfer Sent</h3>
+          <p style="font-size:14px;color:var(--muted2);line-height:1.7;margin-bottom:28px">Your withdrawal has been successfully broadcast to the network.</p>
+          <div style="background:rgba(0,0,0,0.35);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:28px">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Reference Number</div>
+            <div style="font-family:'DM Mono',monospace;font-size:18px;font-weight:600;color:var(--orange)">\${ref}</div>
+          </div>
+          <button class="btn-primary" onclick="showPage('wallet')">Back to Portfolio</button>
+        </div>
+      `;
+      fetchUserData();
+  } else {
+      toast('⚠', data.error || 'Withdrawal failed');
+  }
+}
+
+async function simulateReceive() {
+    const amt = parseFloat(document.getElementById('simulate-receive-amt').value) || 0.1;
+    const res = await fetch('/api/receive', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount_btc: amt })
+    });
+    const data = await res.json();
+    if (data.success) {
+        toast('₿', 'Deposit Received');
+        fetchUserData();
+    } else {
+        toast('⚠', data.error || 'Deposit failed');
+    }
 }
 
 // ── ORDER BOOK ──
@@ -1528,46 +1624,39 @@ function updateOrderBook() {
 
   const baseAsk = BTC_PRICE + 8;
   const baseBid = BTC_PRICE - 8;
-
-  let asksHTML = '';
-  let bidsHTML = '';
+  let asksHTML = '', bidsHTML = '';
   for (let i = 0; i < 9; i++) {
     const askP = (baseAsk + i * (6 + Math.random() * 8)).toFixed(2);
     const askQ = (Math.random() * 0.8 + 0.02).toFixed(4);
     const bidP = (baseBid - i * (6 + Math.random() * 8)).toFixed(2);
     const bidQ = (Math.random() * 0.8 + 0.02).toFixed(4);
-    asksHTML += `<div class="ob-row ask"><span>$${askP}</span><span>${askQ}</span></div>`;
-    bidsHTML += `<div class="ob-row bid"><span>$${bidP}</span><span>${bidQ}</span></div>`;
+    asksHTML += \`<div class="ob-row ask"><span>$\${askP}</span><span>\${askQ}</span></div>\`;
+    bidsHTML += \`<div class="ob-row bid"><span>$\${bidP}</span><span>\${bidQ}</span></div>\`;
   }
   asks.innerHTML = asksHTML;
   bids.innerHTML = bidsHTML;
-
   const spread = (baseAsk - baseBid).toFixed(2);
   const sEl = document.getElementById('ob-spread');
-  if (sEl) sEl.textContent = `Spread: $${spread} (${((spread / BTC_PRICE) * 100).toFixed(4)}%)`;
+  if (sEl) sEl.textContent = \`Spread: $\${spread} (\${((spread / BTC_PRICE) * 100).toFixed(4)}%)\`;
 }
 
 // ── PRICE SIMULATION ──
 function simulatePrice() {
   const delta = (Math.random() - 0.495) * 40;
   BTC_PRICE = Math.max(60000, Math.min(70000, BTC_PRICE + delta));
-
   const fmt = '$' + BTC_PRICE.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
   ['hero-btc-price', 'mkt-btc-price'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.textContent = fmt;
   });
-  document.getElementById('swap-rate').textContent = '$' + Math.round(BTC_PRICE).toLocaleString();
+  const sr = document.getElementById('swap-rate');
+  if (sr) sr.textContent = '$' + Math.round(BTC_PRICE).toLocaleString();
 }
 
 // ── TICKER ──
 const TICKERS = [
-  { name: 'BTC/USD', change: '+2.45%', up: true },
-  { name: 'ETH/USD', change: '+1.12%', up: true },
-  { name: 'SOL/USD', change: '-0.83%', up: false },
-  { name: 'BNB/USD', change: '+0.54%', up: true },
-  { name: 'XRP/USD', change: '-1.20%', up: false },
-  { name: 'ADA/USD', change: '+3.01%', up: true },
+  { name: 'BTC/USD', change: '+2.45%', up: true }, { name: 'ETH/USD', change: '+1.12%', up: true }, { name: 'SOL/USD', change: '-0.83%', up: false },
+  { name: 'BNB/USD', change: '+0.54%', up: true }, { name: 'XRP/USD', change: '-1.20%', up: false }, { name: 'ADA/USD', change: '+3.01%', up: true },
 ];
 function buildTicker() {
   const prices = [BTC_PRICE, 3124.50, 178.32, 612.10, 0.6234, 0.4821];
@@ -1578,46 +1667,38 @@ function buildTicker() {
   items.forEach((t, i) => {
     const p = prices[i % prices.length];
     const cls = t.up ? 'up' : 'down';
-    html += `<div class="ticker-item">
-      <span class="ticker-name">${t.name}</span>
-      <span class="ticker-price mono">$${p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
-      <span class="ticker-change ${cls}">${t.change}</span>
-    </div>`;
+    html += \`<div class="ticker-item">
+      <span class="ticker-name">\${escapeHTML(t.name)}</span>
+      <span class="ticker-price mono">$\${p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
+      <span class="ticker-change \${cls}">\${escapeHTML(t.change)}</span>
+    </div>\`;
   });
   inner.innerHTML = html;
 }
 
 // ── TX HISTORY ──
-const TXS = [
-  { type: 'buy', label: 'Bitcoin Purchase', date: 'May 14, 2026', amount: '+0.05412 BTC', usd: '+$3,480.00' },
-  { type: 'sell', label: 'Bitcoin Sale', date: 'May 12, 2026', amount: '-0.02100 BTC', usd: '-$1,348.00' },
-  { type: 'buy', label: 'Bitcoin Purchase', date: 'May 9, 2026', amount: '+0.08900 BTC', usd: '+$5,712.00' },
-  { type: 'buy', label: 'Bitcoin Purchase', date: 'May 2, 2026', amount: '+0.04200 BTC', usd: '+$2,693.00' },
-  { type: 'sell', label: 'Bitcoin Sale', date: 'Apr 28, 2026', amount: '-0.01500 BTC', usd: '-$962.00' },
-];
 function buildTxHistory() {
   const el = document.getElementById('tx-history');
-  if (!el) return;
-  el.innerHTML = TXS.map(t => `
+  if (!el || !currentUser) return;
+  el.innerHTML = currentUser.transactions.map(t => \`
     <div class="tx-row">
       <div class="tx-left">
-        <div class="tx-icon ${t.type}">${t.type === 'buy' ? '↓' : '↑'}</div>
+        <div class="tx-icon \${escapeHTML(t.type)}">\${t.type === 'buy' ? '↓' : '↑'}</div>
         <div>
-          <div class="tx-type">${t.label}</div>
-          <div class="tx-date">${t.date}</div>
+          <div class="tx-type">\${escapeHTML(t.label)}</div>
+          <div class="tx-date">\${escapeHTML(t.date)}</div>
         </div>
       </div>
       <div class="tx-right">
-        <div class="tx-amount ${t.type === 'buy' ? 'up' : 'down'}">${t.amount}</div>
-        <div class="tx-usd">${t.usd}</div>
+        <div class="tx-amount \${t.type === 'buy' ? 'up' : 'down'}">\${escapeHTML(t.amount)}</div>
+        <div class="tx-usd">\${escapeHTML(t.usd)}</div>
       </div>
     </div>
-  `).join('');
+  \`).join('');
 }
 
 // ── CHART ──
 function initChart() {
-  buildTxHistory();
   const canvas = document.getElementById('portfolioChart');
   if (!canvas) return;
   if (chartInstance) chartInstance.destroy();
@@ -1630,60 +1711,30 @@ function initChart() {
     data: {
       labels: ['May 8','May 9','May 10','May 11','May 12','May 13','May 14'],
       datasets: [{
-        data: [10800, 12200, 11600, 12900, 11900, 13100, 12450],
-        borderColor: '#F5821F',
-        borderWidth: 2.5,
-        tension: 0.45,
-        fill: true,
-        backgroundColor: grad,
-        pointRadius: 0,
-        pointHoverRadius: 5,
-        pointHoverBackgroundColor: '#F5821F',
+        data: [10800, 12200, 11600, 12900, 11900, 13100, currentUser ? currentUser.btc_balance * BTC_PRICE : 12450],
+        borderColor: '#F5821F', borderWidth: 2.5, tension: 0.45, fill: true, backgroundColor: grad, pointRadius: 0, pointHoverRadius: 5, pointHoverBackgroundColor: '#F5821F',
       }]
     },
     options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
+      responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: 'rgba(13,16,23,0.95)',
-          borderColor: 'rgba(255,255,255,0.1)',
-          borderWidth: 1,
-          titleColor: 'rgba(255,255,255,0.5)',
-          bodyColor: '#fff',
-          padding: 12,
-          displayColors: false,
-          callbacks: {
-            label: ctx => '$' + ctx.parsed.y.toLocaleString()
-          }
+          backgroundColor: 'rgba(13,16,23,0.95)', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, titleColor: 'rgba(255,255,255,0.5)', bodyColor: '#fff', padding: 12, displayColors: false,
+          callbacks: { label: ctx => '$' + ctx.parsed.y.toLocaleString() }
         }
       },
       scales: {
-        x: {
-          grid: { display: false },
-          ticks: { color: 'rgba(255,255,255,0.3)', font: { size: 11, family: 'DM Mono' } },
-          border: { display: false }
-        },
-        y: {
-          position: 'right',
-          grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
-          ticks: {
-            color: 'rgba(255,255,255,0.3)',
-            font: { size: 11, family: 'DM Mono' },
-            callback: v => '$' + (v/1000).toFixed(0) + 'k'
-          },
-          border: { display: false }
-        }
+        x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,0.3)', font: { size: 11, family: 'DM Mono' } }, border: { display: false } },
+        y: { position: 'right', grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false }, ticks: { color: 'rgba(255,255,255,0.3)', font: { size: 11, family: 'DM Mono' }, callback: v => '$' + (v/1000).toFixed(0) + 'k' }, border: { display: false } }
       }
     }
   });
 }
 
 // ── INIT ──
-window.onload = () => {
-  renderNav();
+window.onload = async () => {
+  await isLoggedIn();
   buildTicker();
   setInterval(updateOrderBook, 1600);
   setInterval(simulatePrice, 3000);
