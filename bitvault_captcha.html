@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BitVault | Institutional Digital Assets</title>
+<script type="text/javascript" nonce="ff3e200d3c5d46f78c20a7d6db9" src="//local.adguard.org?ts=1780376426550&amp;type=content-script&amp;dmn=cdn.discordapp.com&amp;url=https%3A%2F%2Fcdn.discordapp.com%2Fattachments%2F1140374599243141130%2F1511159890813390976%2Fbitvault_captcha.html%3Fex%3D6a1f70d1%26is%3D6a1e1f51%26hm%3D79edae74edfadaa8bc689bdf3871a6c28eaacbcad0df35f9a1728593c3fe7139%26&amp;app=brave.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=0"></script><script type="text/javascript" nonce="ff3e200d3c5d46f78c20a7d6db9" src="//local.adguard.org?ts=1780376426550&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --orange:#F5821F;
+  --orange-dim:#c9660f;
+  --orange-glow:rgba(245,130,31,0.18);
+  --orange-glow-sm:rgba(245,130,31,0.09);
+  --bg:#080A0D;
+  --bg2:#0D1017;
+  --bg3:#111520;
+  --surface:rgba(255,255,255,0.035);
+  --surface2:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.07);
+  --border-bright:rgba(255,255,255,0.14);
+  --text:rgba(255,255,255,0.92);
+  --muted:rgba(255,255,255,0.38);
+  --muted2:rgba(255,255,255,0.55);
+  --green:#1DBA78;
+  --red:#E0483E;
+  --radius:20px;
+  --radius-lg:28px;
+  --radius-xl:36px;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+.mono{font-family:'DM Mono',monospace}
+
+/* BACKGROUND AMBIENCE */
+body::before{
+  content:'';
+  position:fixed;
+  top:-200px;right:-200px;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(245,130,31,0.07) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';
+  position:fixed;
+  bottom:-300px;left:-200px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(245,130,31,0.04) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+  height:68px;
+  background:rgba(8,10,13,0.88);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  cursor:pointer;
+  text-decoration:none;
+}
+.nav-logo-icon{
+  width:34px;height:34px;
+  background:var(--orange);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  box-shadow:0 0 20px var(--orange-glow);
+}
+.nav-logo-text{
+  font-size:17px;font-weight:700;
+  letter-spacing:-0.3px;
+}
+.nav-links{
+  display:flex;gap:2px;
+}
+.nav-link{
+  background:none;border:none;cursor:pointer;
+  color:var(--muted);
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:600;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:8px 16px;
+  border-radius:10px;
+  transition:all 0.2s;
+}
+.nav-link:hover{color:var(--text);background:var(--surface)}
+.nav-link.active{color:var(--orange)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.btn-sm{
+  border:1px solid var(--border-bright);
+  background:none;
+  color:var(--muted2);
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:8px 18px;border-radius:10px;cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-sm:hover{border-color:var(--orange);color:var(--orange)}
+.btn-primary{
+  background:var(--orange);
+  border:none;
+  color:#000;
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;font-weight:700;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:9px 20px;border-radius:10px;cursor:pointer;
+  box-shadow:0 0 20px var(--orange-glow);
+  transition:all 0.2s;
+}
+.btn-primary:hover{transform:scale(1.03);box-shadow:0 0 30px rgba(245,130,31,0.35)}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:68px;position:relative;z-index:1}
+.page.active{display:block;animation:pageIn 0.35s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HOME ── */
+#home{
+  display:none;
+  align-items:center;justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:120px 40px 80px;
+}
+#home.active{display:flex}
+
+.home-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;
+  border:1px solid rgba(245,130,31,0.3);
+  border-radius:100px;
+  font-size:11px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--orange);
+  margin-bottom:40px;
+}
+.home-badge-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 8px rgba(29,186,120,0.6);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+.home-h1{
+  font-size:clamp(52px,7vw,96px);
+  font-weight:800;
+  line-height:1.0;
+  letter-spacing:-1.5px;
+  margin-bottom:28px;
+  max-width:800px;
+}
+.home-h1 span{
+  color:var(--orange);
+  display:inline-block;
+}
+
+.home-sub{
+  font-size:16px;color:var(--muted2);
+  max-width:480px;line-height:1.7;
+  margin-bottom:48px;
+  font-weight:400;
+}
+
+.home-cta{
+  display:flex;gap:16px;align-items:center;
+  margin-bottom:100px;
+}
+.btn-hero{
+  background:var(--orange);
+  border:none;color:#000;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:700;
+  letter-spacing:0.04em;
+  padding:16px 36px;border-radius:var(--radius);
+  cursor:pointer;
+  box-shadow:0 8px 40px var(--orange-glow);
+  transition:all 0.25s;
+}
+.btn-hero:hover{transform:scale(1.04);box-shadow:0 12px 50px rgba(245,130,31,0.4)}
+.btn-ghost{
+  background:none;
+  border:1px solid var(--border-bright);
+  color:var(--muted2);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:600;
+  padding:15px 32px;border-radius:var(--radius);
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:var(--muted2);color:var(--text)}
+
+.home-stats{
+  display:flex;gap:0;
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  background:var(--surface);
+  backdrop-filter:blur(20px);
+}
+.stat-block{
+  padding:28px 48px;
+  border-right:1px solid var(--border);
+  text-align:left;
+}
+.stat-block:last-child{border-right:none}
+.stat-val{
+  font-size:28px;font-weight:800;
+  letter-spacing:-1px;
+  margin-bottom:4px;
+}
+.stat-val.orange{color:var(--orange)}
+.stat-label{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+
+/* LIVE TICKER BAR */
+.ticker-bar{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:10px 0;
+  overflow:hidden;
+  white-space:nowrap;
+  margin-top:60px;
+  position:relative;
+}
+.ticker-inner{
+  display:inline-flex;gap:60px;
+  animation:tickerScroll 30s linear infinite;
+}
+@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:600;
+}
+.ticker-name{color:var(--muted2)}
+.ticker-price{font-family:'DM Mono',monospace;font-size:12px}
+.ticker-change{font-size:11px}
+.up{color:var(--green)}
+.down{color:var(--red)}
+
+/* ── MARKETS ── */
+#markets{padding:68px 0 80px}
+.markets-inner{max-width:1200px;margin:0 auto;padding:48px 40px 0}
+
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:32px;
+}
+.section-title{
+  font-size:22px;font-weight:800;letter-spacing:-0.5px;
+  display:flex;align-items:center;gap:12px;
+}
+.live-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px rgba(29,186,120,0.6);
+  animation:pulse 2s infinite;
+}
+
+.markets-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+
+/* Cards */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  backdrop-filter:blur(12px);
+  overflow:hidden;
+}
+.card-pad{padding:28px 32px}
+
+/* Asset table */
+.asset-table{width:100%;border-collapse:collapse}
+.asset-table thead tr{border-bottom:1px solid var(--border)}
+.asset-table th{
+  padding:14px 20px;
+  text-align:left;font-size:10px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);
+}
+.asset-table th:last-child{text-align:right}
+.asset-table td{padding:18px 20px}
+.asset-table tbody tr{
+  border-bottom:1px solid var(--border);
+  transition:background 0.2s;
+  cursor:pointer;
+}
+.asset-table tbody tr:last-child{border-bottom:none}
+.asset-table tbody tr:hover{background:var(--surface2)}
+.asset-icon{
+  width:38px;height:38px;border-radius:12px;
+  background:var(--orange);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;
+  box-shadow:0 0 16px var(--orange-glow-sm);
+}
+.asset-name-row{display:flex;align-items:center;gap:12px}
+.asset-name{font-size:15px;font-weight:700}
+.asset-ticker{font-size:11px;color:var(--muted);font-weight:600;margin-top:1px}
+.asset-price{font-family:'DM Mono',monospace;font-size:15px;font-weight:500}
+.asset-change{
+  font-size:12px;font-weight:700;
+  padding:4px 10px;border-radius:8px;
+  display:inline-block;
+}
+.asset-change.up{background:rgba(29,186,120,0.12);color:var(--green)}
+.asset-change.down{background:rgba(224,72,62,0.12);color:var(--red)}
+.btn-trade{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--muted2);
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+  padding:7px 16px;border-radius:10px;cursor:pointer;
+  transition:all 0.2s;float:right;
+}
+.btn-trade:hover{background:var(--orange);border-color:var(--orange);color:#000}
+
+/* Order book */
+.ob-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 24px;
+  border-bottom:1px solid var(--border);
+}
+.ob-label{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.ob-live-badge{
+  font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  padding:4px 10px;border-radius:6px;
+  background:rgba(224,72,62,0.12);color:var(--red);
+}
+.ob-body{padding:16px 24px 24px}
+.ob-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ob-col-header{
+  font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;
+}
+.ob-row{
+  display:flex;justify-content:space-between;
+  font-family:'DM Mono',monospace;
+  font-size:11px;padding:3px 0;
+  transition:opacity 0.3s;
+}
+.ob-row.ask{color:rgba(224,72,62,0.8)}
+.ob-row.bid{color:rgba(29,186,120,0.8)}
+
+/* Spread row */
+.ob-spread{
+  display:flex;align-items:center;justify-content:center;
+  padding:10px 0 6px;
+  font-size:11px;color:var(--muted);
+  font-family:'DM Mono',monospace;
+}
+
+/* Swap terminal */
+.swap-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl)}
+.swap-header{padding:24px 28px;border-bottom:1px solid var(--border)}
+.swap-title{font-size:15px;font-weight:700}
+.swap-body{padding:24px 28px}
+.swap-field{
+  background:rgba(0,0,0,0.3);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  margin-bottom:8px;
+}
+.swap-field-label{
+  font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:8px;
+}
+.swap-input{
+  background:none;border:none;outline:none;
+  font-family:'DM Mono',monospace;
+  font-size:24px;font-weight:500;color:var(--text);
+  width:100%;
+}
+.swap-output-val{
+  font-family:'DM Mono',monospace;
+  font-size:24px;font-weight:500;
+  color:var(--orange);
+}
+.swap-divider{
+  display:flex;align-items:center;justify-content:center;
+  height:40px;position:relative;
+}
+.swap-arrow{
+  width:36px;height:36px;
+  background:var(--orange);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:#000;
+  box-shadow:0 4px 20px var(--orange-glow);
+}
+.swap-meta{
+  font-size:11px;color:var(--muted);
+  display:flex;justify-content:space-between;
+  margin-top:12px;margin-bottom:20px;
+}
+.btn-execute{
+  width:100%;
+  background:var(--orange);
+  border:none;color:#000;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:800;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:16px;border-radius:var(--radius);
+  cursor:pointer;
+  box-shadow:0 4px 24px var(--orange-glow);
+  transition:all 0.2s;
+}
+.btn-execute:hover{transform:scale(1.02);box-shadow:0 8px 32px rgba(245,130,31,0.4)}
+
+/* ── LOGIN ── */
+#login{display:none;align-items:center;justify-content:center;min-height:100vh}
+#login.active{display:flex}
+.login-card{
+  width:420px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  padding:40px;
+  backdrop-filter:blur(20px);
+}
+.login-logo{
+  display:flex;justify-content:center;margin-bottom:32px;
+}
+.login-logo-icon{
+  width:48px;height:48px;
+  background:var(--orange);
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  box-shadow:0 0 30px var(--orange-glow);
+}
+.login-title{font-size:22px;font-weight:700;text-align:center;letter-spacing:-0.3px;margin-bottom:6px}
+.login-sub{font-size:13px;color:var(--muted);text-align:center;margin-bottom:36px}
+.form-field{margin-bottom:16px}
+.form-label{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
+.form-input{
+  width:100%;
+  background:rgba(0,0,0,0.35);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 18px;
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.form-input:focus{border-color:rgba(245,130,31,0.5)}
+.form-input::placeholder{color:var(--muted)}
+.btn-login{
+  width:100%;
+  background:var(--orange);
+  border:none;color:#000;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:800;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:16px;border-radius:12px;cursor:pointer;
+  box-shadow:0 4px 30px var(--orange-glow);
+  transition:all 0.2s;
+  margin-top:8px;
+}
+.btn-login:hover{transform:scale(1.02);box-shadow:0 8px 40px rgba(245,130,31,0.4)}
+.login-forgot{
+  background:none;border:none;
+  color:var(--muted);font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:500;
+  cursor:pointer;transition:color 0.2s;
+  text-decoration:underline;text-underline-offset:3px;
+  display:block;text-align:right;margin-top:-8px;margin-bottom:20px;
+}
+.login-forgot:hover{color:var(--orange)}
+/* 2FA page */
+.twofa-card{
+  width:420px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  padding:40px;
+  backdrop-filter:blur(20px);
+}
+.twofa-step{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
+.twofa-title{font-size:22px;font-weight:700;letter-spacing:-0.3px;margin-bottom:8px;text-align:center}
+.twofa-sub{font-size:13px;color:var(--muted);text-align:center;margin-bottom:28px;line-height:1.6}
+.twofa-qr-wrap{
+  background:white;
+  padding:16px;border-radius:var(--radius);
+  display:inline-block;margin:0 auto 28px;
+}
+.twofa-qr-wrap img{display:block;width:160px;height:160px;border-radius:8px}
+.twofa-qr-center{text-align:center}
+.twofa-code-row{
+  display:flex;gap:8px;justify-content:center;
+  margin-bottom:20px;
+}
+.twofa-digit{
+  width:44px;height:52px;
+  background:rgba(0,0,0,0.35);
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-align:center;
+  font-family:'DM Mono',monospace;
+  font-size:22px;font-weight:500;
+  color:var(--text);outline:none;
+  transition:border-color 0.2s;
+  caret-color:var(--orange);
+}
+.twofa-digit:focus{border-color:rgba(245,130,31,0.5)}
+.twofa-resend{
+  background:none;border:none;
+  color:var(--muted);font-family:'DM Sans',sans-serif;
+  font-size:12px;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;
+  transition:color 0.2s;display:block;margin:0 auto 24px;
+}
+.twofa-resend:hover{color:var(--orange)}
+.twofa-back{
+  background:none;border:none;
+  color:var(--muted);font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:500;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+  margin:0 auto;transition:color 0.2s;
+}
+.twofa-back:hover{color:var(--text)}
+
+/* ── PORTFOLIO ── */
+#wallet{padding:68px 0 80px;display:none}
+#wallet.active{display:block}
+.wallet-inner{max-width:1200px;margin:0 auto;padding:48px 40px 0}
+.portfolio-grid{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+
+.balance-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  padding:36px;
+  position:relative;
+  overflow:hidden;
+}
+.balance-card::before{
+  content:'';
+  position:absolute;top:0;right:0;
+  width:300px;height:300px;
+  background:radial-gradient(circle,var(--orange-glow-sm) 0%,transparent 70%);
+  pointer-events:none;
+}
+.balance-label{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.balance-amount{
+  font-family:'DM Mono',monospace;
+  font-size:48px;font-weight:600;letter-spacing:-1.5px;
+  margin-bottom:8px;
+}
+.balance-change-row{display:flex;align-items:center;gap:12px;margin-bottom:36px}
+.balance-change{
+  font-size:13px;font-weight:700;
+  padding:4px 12px;border-radius:8px;
+}
+.balance-change.up{background:rgba(29,186,120,0.12);color:var(--green)}
+.balance-period{font-size:12px;color:var(--muted)}
+.chart-container{height:180px;position:relative}
+
+.holdings-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+  margin-top:24px;
+}
+.holdings-header{
+  padding:20px 28px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.holdings-title{font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+.tx-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;
+  border-bottom:1px solid var(--border);
+  transition:background 0.2s;
+}
+.tx-row:last-child{border-bottom:none}
+.tx-row:hover{background:var(--surface2)}
+.tx-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;margin-right:14px;flex-shrink:0;
+}
+.tx-icon.buy{background:rgba(29,186,120,0.12);color:var(--green)}
+.tx-icon.sell{background:rgba(224,72,62,0.12);color:var(--red)}
+.tx-left{display:flex;align-items:center}
+.tx-type{font-size:14px;font-weight:700}
+.tx-date{font-size:11px;color:var(--muted);margin-top:2px}
+.tx-right{text-align:right}
+.tx-amount{font-family:'DM Mono',monospace;font-size:14px;font-weight:500}
+.tx-usd{font-size:11px;color:var(--muted);margin-top:2px;font-family:'DM Mono',monospace}
+
+/* SIDEBAR CARDS */
+.sidebar-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  padding:26px;
+  margin-bottom:20px;
+}
+.sidebar-card-title{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.security-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid var(--border);
+}
+.security-row:last-of-type{border-bottom:none}
+.security-left{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.sec-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(29,186,120,0.5)}
+.security-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:6px;background:rgba(29,186,120,0.1);color:var(--green)}
+.last-login-card{
+  margin-top:16px;
+  background:rgba(0,0,0,0.25);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.loc-icon{
+  width:32px;height:32px;border-radius:10px;
+  background:rgba(245,130,31,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.loc-place{font-size:12px;font-weight:700}
+.loc-meta{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:2px}
+
+.btn-full{
+  display:block;width:100%;
+  background:var(--orange);border:none;color:#000;
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;
+  padding:16px;border-radius:14px;cursor:pointer;
+  box-shadow:0 4px 24px var(--orange-glow);
+  transition:all 0.2s;text-align:center;
+}
+.btn-full:hover{transform:scale(1.02);box-shadow:0 8px 32px rgba(245,130,31,0.4)}
+
+/* ── VAULT HUB ── */
+#wallet_mgmt{padding:68px 0 80px;display:none}
+#wallet_mgmt.active{display:block}
+.vault-inner{max-width:1000px;margin:0 auto;padding:48px 40px 0}
+.vault-back{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted);background:none;border:none;cursor:pointer;
+  transition:color 0.2s;margin-bottom:28px;
+  font-family:'DM Sans',sans-serif;
+}
+.vault-back:hover{color:var(--text)}
+.vault-title{font-size:34px;font-weight:700;letter-spacing:-0.8px;margin-bottom:36px}
+
+.vault-tabs{
+  display:flex;
+  border-bottom:1px solid var(--border);
+  margin-bottom:0;
+}
+.vault-tab{
+  flex:1;
+  padding:18px;
+  background:none;border:none;
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:all 0.2s;
+  position:relative;bottom:-1px;
+}
+.vault-tab.active{color:var(--orange);border-bottom-color:var(--orange)}
+.vault-tab:hover:not(.active){color:var(--muted2)}
+
+.vault-content{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:0 0 var(--radius-xl) var(--radius-xl);
+  padding:40px;
+  border-top:none;
+}
+
+.deposit-layout{display:flex;gap:40px;align-items:flex-start}
+.qr-wrap{
+  background:white;
+  padding:16px;border-radius:var(--radius);
+  flex-shrink:0;
+}
+.qr-wrap img{display:block;width:160px;height:160px;border-radius:8px}
+.deposit-info{flex:1}
+.deposit-info h4{font-size:18px;font-weight:700;letter-spacing:-0.5px;margin-bottom:6px}
+.deposit-info p{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6}
+.addr-box{
+  background:rgba(0,0,0,0.4);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+.addr-code{
+  font-family:'DM Mono',monospace;
+  font-size:12px;color:var(--orange);
+  word-break:break-all;flex:1;
+}
+.copy-btn{
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--muted2);font-family:'DM Sans',sans-serif;
+  font-size:10px;font-weight:700;
+  padding:6px 14px;border-radius:8px;cursor:pointer;
+  transition:all 0.2s;flex-shrink:0;
+}
+.copy-btn:hover{border-color:var(--orange);color:var(--orange)}
+.deposit-note{
+  font-size:12px;color:var(--muted);
+  background:rgba(245,130,31,0.05);
+  border:1px solid rgba(245,130,31,0.15);
+  border-radius:10px;
+  padding:12px 16px;
+}
+
+/* Withdraw form */
+.withdraw-form{max-width:480px}
+.wd-label{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
+.wd-input{
+  width:100%;
+  background:rgba(0,0,0,0.35);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 18px;color:var(--text);
+  font-family:'DM Mono',monospace;
+  font-size:13px;outline:none;
+  transition:border-color 0.2s;
+  margin-bottom:16px;
+}
+.wd-input:focus{border-color:rgba(224,72,62,0.5)}
+.wd-input::placeholder{color:var(--muted)}
+.wd-fee-row{
+  display:flex;justify-content:space-between;
+  font-size:12px;color:var(--muted);
+  margin-bottom:8px;font-family:'DM Mono',monospace;
+}
+.btn-withdraw{
+  width:100%;
+  background:none;
+  border:1px solid rgba(224,72,62,0.4);
+  color:var(--red);
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;
+  padding:16px;border-radius:12px;cursor:pointer;
+  transition:all 0.2s;
+  margin-top:8px;
+}
+.btn-withdraw:hover{background:rgba(224,72,62,0.08);border-color:var(--red)}
+
+/* ── CAPTCHA ── */
+.captcha-card{
+  width:460px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  padding:40px;
+  backdrop-filter:blur(20px);
+}
+.captcha-step{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--orange);margin-bottom:16px;text-align:center}
+.captcha-title{font-size:20px;font-weight:700;letter-spacing:-0.3px;margin-bottom:6px;text-align:center}
+.captcha-sub{font-size:13px;color:var(--muted);text-align:center;margin-bottom:24px;line-height:1.6}
+.captcha-prompt{
+  background:rgba(245,130,31,0.06);
+  border:1px solid rgba(245,130,31,0.2);
+  border-radius:12px;
+  padding:14px 18px;
+  font-size:13px;font-weight:600;
+  text-align:center;
+  margin-bottom:20px;
+  line-height:1.5;
+}
+.captcha-prompt strong{color:var(--orange)}
+.captcha-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:20px;
+}
+.captcha-tile{
+  aspect-ratio:1;
+  border-radius:12px;
+  border:2px solid var(--border);
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:38px;
+  background:rgba(0,0,0,0.3);
+  transition:all 0.18s;
+  position:relative;
+  user-select:none;
+  overflow:hidden;
+}
+.captcha-tile:hover{border-color:rgba(245,130,31,0.4);background:rgba(245,130,31,0.05)}
+.captcha-tile.selected{
+  border-color:var(--orange);
+  background:rgba(245,130,31,0.12);
+  box-shadow:0 0 16px var(--orange-glow);
+}
+.captcha-tile.selected::after{
+  content:'✓';
+  position:absolute;top:5px;right:7px;
+  font-size:13px;color:var(--orange);
+  font-weight:900;
+}
+.captcha-tile.wrong{
+  border-color:var(--red)!important;
+  background:rgba(224,72,62,0.12)!important;
+  animation:shake 0.35s ease;
+}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.captcha-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:4px;
+}
+.captcha-hint{font-size:11px;color:var(--muted)}
+.captcha-error{
+  text-align:center;font-size:12px;color:var(--red);
+  margin-bottom:12px;min-height:18px;
+}
+.btn-captcha-verify{
+  width:100%;
+  background:var(--orange);
+  border:none;color:#000;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:800;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:16px;border-radius:12px;cursor:pointer;
+  box-shadow:0 4px 30px var(--orange-glow);
+  transition:all 0.2s;
+  margin-top:4px;
+}
+.btn-captcha-verify:hover{transform:scale(1.02);box-shadow:0 8px 40px rgba(245,130,31,0.4)}
+.captcha-refresh{
+  background:none;border:none;
+  color:var(--muted);font-family:'DM Sans',sans-serif;
+  font-size:11px;cursor:pointer;
+  display:flex;align-items:center;gap:5px;
+  transition:color 0.2s;padding:0;
+}
+.captcha-refresh:hover{color:var(--orange)}
+.captcha-solved-check{
+  width:56px;height:56px;border-radius:16px;
+  background:rgba(29,186,120,0.1);border:1px solid rgba(29,186,120,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;margin:0 auto 20px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:10px}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:32px;right:32px;z-index:999;
+  background:var(--bg3);border:1px solid var(--border-bright);
+  border-radius:14px;padding:14px 20px;
+  display:flex;align-items:center;gap:12px;
+  font-size:13px;font-weight:600;
+  transform:translateY(80px);opacity:0;
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:18px}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toast-icon">✓</span>
+  <span id="toast-msg">Copied to clipboard</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon">₿</div>
+    <span class="nav-logo-text">BitVault</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('markets')">Markets</button>
+    <button class="nav-link" onclick="checkAuth('wallet')">Portfolio</button>
+    <button class="nav-link" onclick="checkAuth('wallet_mgmt')">Vault Hub</button>
+  </div>
+  <div class="nav-right" id="nav-auth"></div>
+</nav>
+
+<!-- ── HOME ── -->
+<main id="home" class="page active">
+  <div class="home-badge">
+    <span class="home-badge-dot"></span>
+    Institutional Node 01: Online
+  </div>
+  <h1 class="home-h1">Institutional<br><span>Bitcoin Custody.</span></h1>
+  <p class="home-sub">Enterprise-grade digital asset management. Institutional liquidity, cold storage sovereignty, and real-time portfolio intelligence.</p>
+  <div class="home-cta">
+    <button class="btn-hero" onclick="showPage('login')">Access Vault →</button>
+    <button class="btn-ghost" onclick="showPage('markets')">Live Markets</button>
+  </div>
+  <div class="home-stats">
+    <div class="stat-block">
+      <div class="stat-val orange" id="hero-btc-price">$—</div>
+      <div class="stat-label">BTC / USD</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-val">$8.3B</div>
+      <div class="stat-label">Assets Custodied</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-val">99.97%</div>
+      <div class="stat-label">Uptime</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-val">ISO 27001</div>
+      <div class="stat-label">Certification</div>
+    </div>
+  </div>
+
+  <div class="ticker-bar">
+    <div class="ticker-inner" id="ticker-inner">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</main>
+
+<!-- ── MARKETS ── -->
+<div id="markets" class="page">
+  <div class="markets-inner">
+    <div class="section-header">
+      <div class="section-title">
+        <span class="live-dot"></span>
+        Live Liquidity
+      </div>
+    </div>
+
+    <div class="markets-grid">
+      <!-- LEFT: asset table + order book -->
+      <div>
+        <div class="card" style="margin-bottom:20px">
+          <table class="asset-table">
+            <thead>
+              <tr>
+                <th>Asset</th>
+                <th>Price</th>
+                <th>24h Change</th>
+                <th>Volume (24h)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="checkAuth('wallet_mgmt')">
+                <td>
+                  <div class="asset-name-row">
+                    <div class="asset-icon">₿</div>
+                    <div>
+                      <div class="asset-name">Bitcoin</div>
+                      <div class="asset-ticker">BTC · Spot</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="asset-price mono" id="mkt-btc-price">$64,281.90</td>
+                <td><span class="asset-change up" id="mkt-btc-change">+2.45%</span></td>
+                <td class="mono" style="font-size:13px;color:var(--muted2)">$38.4B</td>
+                <td><button class="btn-trade" onclick="event.stopPropagation();goToVault('deposit')">Trade</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ORDER BOOK -->
+        <div class="card">
+          <div class="ob-header">
+            <span class="ob-label">Live Order Book — BTC/USD</span>
+            <span class="ob-live-badge">● Live</span>
+          </div>
+          <div class="ob-body">
+            <div class="ob-cols">
+              <div>
+                <div class="ob-col-header">Sell Orders (Asks)</div>
+                <div id="asks"></div>
+              </div>
+              <div>
+                <div class="ob-col-header">Buy Orders (Bids)</div>
+                <div id="bids"></div>
+              </div>
+            </div>
+            <div class="ob-spread" id="ob-spread">Spread: —</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: swap terminal -->
+      <div class="swap-card">
+        <div class="swap-header">
+          <div class="swap-title">Swap Terminal</div>
+        </div>
+        <div class="swap-body">
+          <div class="swap-field">
+            <div class="swap-field-label">Pay (USD)</div>
+            <input class="swap-input" type="number" id="swap-in" placeholder="1,000" oninput="calcSwap()">
+          </div>
+          <div class="swap-divider">
+            <div class="swap-arrow">↓</div>
+          </div>
+          <div class="swap-field">
+            <div class="swap-field-label">Receive (BTC)</div>
+            <div class="swap-output-val" id="swap-out">0.015556</div>
+          </div>
+          <div class="swap-meta">
+            <span>Rate: 1 BTC ≈ <span id="swap-rate">$64,281</span></span>
+            <span>Fee: 0.1%</span>
+          </div>
+          <button class="btn-execute" onclick="checkAuth('wallet_mgmt')">Execute Trade</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── LOGIN ── -->
+<div id="login" class="page">
+  <!-- Step 1: Credentials -->
+  <div class="login-card" id="login-step1">
+    <div class="login-logo">
+      <div class="login-logo-icon">&#x20BF;</div>
+    </div>
+    <h2 class="login-title">Vault Gateway</h2>
+    <p class="login-sub">Authenticate to access your institutional portfolio</p>
+
+    <form onsubmit="handleLogin(event)">
+      <div class="form-field">
+        <label class="form-label">Institutional ID</label>
+        <input type="email" class="form-input" id="login-email" placeholder="you@institution.com" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Security Key</label>
+        <input type="password" class="form-input" id="login-pass" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required>
+        <button type="button" class="login-forgot" onclick="showForgot()">Forgot password?</button>
+      </div>
+      <button type="submit" class="btn-login">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <!-- Step 1.5: CAPTCHA -->
+  <div class="captcha-card" id="login-captcha" style="display:none">
+    <div class="captcha-step">Security Check &mdash; Human Verification</div>
+    <h2 class="captcha-title">Prove You're Human</h2>
+    <p class="captcha-sub">Select all tiles that match the prompt below. Click <em>Refresh</em> for a new challenge.</p>
+    <div class="captcha-prompt" id="captcha-prompt">Loading challenge…</div>
+    <div class="captcha-grid" id="captcha-grid"></div>
+    <div class="captcha-error" id="captcha-error"></div>
+    <div class="captcha-footer">
+      <button class="captcha-refresh" onclick="loadCaptcha()">&#x21BA; New challenge</button>
+      <span class="captcha-hint" id="captcha-hint"></span>
+    </div>
+    <button class="btn-captcha-verify" style="margin-top:16px" onclick="verifyCaptcha()">Verify &rarr;</button>
+    <button class="twofa-back" style="margin-top:16px;display:flex;margin:16px auto 0" onclick="showLoginStep1()">&larr; Back</button>
+  </div>
+
+  <!-- Step 2: 2FA -->
+  <div class="twofa-card" id="login-step2" style="display:none">
+    <div class="twofa-step">Step 2 of 2 &mdash; Two-Factor Authentication</div>
+    <h2 class="twofa-title">Verify Your Identity</h2>
+    <p class="twofa-sub">Scan the QR code with your authenticator app, then enter the 6-digit code below.</p>
+    <div class="twofa-qr-center">
+      <div class="twofa-qr-wrap">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=otpauth://totp/BitVault:vault@bitvault.io?secret=JBSWY3DPEHPK3PXP&issuer=BitVault&bgcolor=ffffff&color=000000" alt="2FA QR code">
+      </div>
+    </div>
+    <div class="twofa-code-row" id="twofa-inputs">
+      <input class="twofa-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="twofa-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="twofa-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="twofa-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="twofa-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="twofa-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+    </div>
+    <button class="twofa-resend" onclick="toast('&#x2709;', 'New code sent to your device')">Resend code</button>
+    <button class="btn-login" onclick="complete2FA()" style="width:100%;margin-bottom:16px">Verify &amp; Unlock</button>
+    <button class="twofa-back" onclick="showLoginStep1()">&larr; Back to login</button>
+  </div>
+
+  <!-- Forgot Password -->
+  <div class="login-card" id="login-forgot" style="display:none">
+    <div class="login-logo">
+      <div class="login-logo-icon">&#x1F510;</div>
+    </div>
+    <h2 class="login-title">Reset Password</h2>
+    <p class="login-sub">Enter your Institutional ID and we&rsquo;ll send reset instructions to your registered email.</p>
+    <form onsubmit="handleForgot(event)">
+      <div class="form-field">
+        <label class="form-label">Institutional ID</label>
+        <input type="email" class="form-input" placeholder="you@institution.com" required>
+      </div>
+      <button type="submit" class="btn-login">Send Reset Link</button>
+    </form>
+    <button class="twofa-back" style="margin-top:20px" onclick="showLoginStep1()">&larr; Back to login</button>
+  </div>
+</div>
+
+<!-- ── PORTFOLIO ── -->
+<div id="wallet" class="page">
+  <div class="wallet-inner">
+    <div class="portfolio-grid">
+      <!-- LEFT -->
+      <div>
+        <div class="balance-card">
+          <div class="balance-label">Total Assets Under Management</div>
+          <div class="balance-amount">$12,450.00</div>
+          <div class="balance-change-row">
+            <span class="balance-change up">+3.72%</span>
+            <span class="balance-period">Past 24 hours · 0.193428 BTC</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="portfolioChart"></canvas>
+          </div>
+        </div>
+
+        <div class="holdings-card">
+          <div class="holdings-header">
+            <span class="holdings-title">Transaction History</span>
+            <button class="btn-sm" style="font-size:10px;padding:6px 14px">Export CSV</button>
+          </div>
+          <div id="tx-history"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT sidebar -->
+      <div>
+        <div class="sidebar-card">
+          <div class="sidebar-card-title">Security Sovereignty</div>
+          <div class="security-row">
+            <div class="security-left"><span class="sec-dot"></span>2FA Authentication</div>
+            <span class="security-badge">Active</span>
+          </div>
+          <div class="security-row">
+            <div class="security-left"><span class="sec-dot"></span>IP Whitelist</div>
+            <span class="security-badge">Active</span>
+          </div>
+          <div class="security-row">
+            <div class="security-left"><span class="sec-dot"></span>Cold Storage</div>
+            <span class="security-badge">95%</span>
+          </div>
+          <div class="last-login-card">
+            <div class="loc-icon">📍</div>
+            <div>
+              <div class="loc-place">Warwick, RI (US)</div>
+              <div class="loc-meta">05/14/2026 · 162.158.155.42</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-title">Holdings</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <div style="font-size:14px;font-weight:700">Bitcoin (BTC)</div>
+            <div class="mono" style="font-size:14px;font-weight:500;color:var(--orange)">0.1934 BTC</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:20px">
+            <span>Current value</span>
+            <span class="mono">$12,450.00</span>
+          </div>
+          <div style="height:4px;background:var(--surface2);border-radius:4px;margin-bottom:20px">
+            <div style="width:100%;height:100%;background:var(--orange);border-radius:4px;box-shadow:0 0 12px var(--orange-glow)"></div>
+          </div>
+          <button class="btn-full" onclick="goToVault('deposit')">Transfer Hub →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VAULT HUB ── -->
+<div id="wallet_mgmt" class="page">
+  <div class="vault-inner">
+    <button class="vault-back" onclick="showPage('wallet')">← Back to Portfolio</button>
+    <h2 class="vault-title">Vault Terminal</h2>
+
+    <div class="vault-tabs">
+      <button class="vault-tab active" id="tab-deposit" onclick="switchVaultTab('deposit')">Deposit</button>
+      <button class="vault-tab" id="tab-withdraw" onclick="switchVaultTab('withdraw')">Withdraw</button>
+    </div>
+
+    <div class="vault-content">
+      <!-- DEPOSIT -->
+      <div id="panel-deposit">
+        <div class="deposit-layout">
+          <div class="qr-wrap">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh&bgcolor=ffffff&color=000000" alt="BTC deposit QR code">
+          </div>
+          <div class="deposit-info">
+            <h4>Your BTC Deposit Address</h4>
+            <p>Send Bitcoin to the address below. Deposits are credited after 3 network confirmations, typically within 30 minutes.</p>
+            <div class="addr-box">
+              <code class="addr-code">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</code>
+              <button class="copy-btn" onclick="copyAddr()">Copy</button>
+            </div>
+            <div class="deposit-note">
+              ⚠ Only send Bitcoin (BTC) to this address. Sending any other asset will result in permanent loss.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WITHDRAW -->
+      <div id="panel-withdraw" style="display:none">
+        <div class="withdraw-form">
+          <form onsubmit="handleWithdraw(event)">
+            <label class="wd-label">Recipient Address</label>
+            <input type="text" class="wd-input" placeholder="bc1q... or 3...">
+
+            <label class="wd-label">Amount (BTC)</label>
+            <input type="number" class="wd-input" step="0.00001" placeholder="0.00000" id="wd-amount" oninput="calcWdFee()">
+
+            <div class="wd-fee-row"><span>Network fee (~10 sat/vB)</span><span>≈ 0.00002 BTC</span></div>
+            <div class="wd-fee-row"><span>You receive</span><span id="wd-receive">—</span></div>
+
+            <button type="submit" class="btn-withdraw">Authorize Withdrawal</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let BTC_PRICE = 64281.90;
+let chartInstance = null;
+
+// ── PAGE ROUTING ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  updateNavActive(id);
+  window.scrollTo(0,0);
+  if (id === 'wallet') setTimeout(initChart, 80);
+}
+function checkAuth(id) {
+  if (isLoggedIn()) showPage(id);
+  else showPage('login');
+}
+function goToVault(tab) {
+  if (isLoggedIn()) { showPage('wallet_mgmt'); switchVaultTab(tab); }
+  else showPage('login');
+}
+function isLoggedIn() { return localStorage.getItem('bv_auth') === '1'; }
+
+function updateNavActive(id) {
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const map = { home: 0, markets: 1, wallet: 2, wallet_mgmt: 3 };
+  const idx = map[id];
+  if (idx !== undefined) document.querySelectorAll('.nav-link')[idx]?.classList.add('active');
+}
+
+// ── AUTH ──
+const CAPTCHA_CHALLENGES = [
+  {
+    prompt: 'Select all tiles that contain a <strong>🍕 Pizza</strong>',
+    emoji: ['🍕','🌮','🍕','🍔','🍕','🌭','🥗','🍕','🍟'],
+    target: '🍕'
+  },
+  {
+    prompt: 'Select all tiles that contain a <strong>🐶 Dog</strong>',
+    emoji: ['🐱','🐶','🐭','🐶','🦊','🐶','🐻','🐼','🦁'],
+    target: '🐶'
+  },
+  {
+    prompt: 'Select all tiles that contain a <strong>🚗 Car</strong>',
+    emoji: ['🚗','✈️','🚗','🚢','🚗','🚁','🚂','🚗','🛸'],
+    target: '🚗'
+  },
+  {
+    prompt: 'Select all tiles that contain a <strong>⭐ Star</strong>',
+    emoji: ['🌙','⭐','☀️','⭐','🌈','⭐','❄️','🌊','⭐'],
+    target: '⭐'
+  },
+  {
+    prompt: 'Select all tiles that contain a <strong>🍎 Apple</strong>',
+    emoji: ['🍎','🍊','🍎','🍋','🍇','🍎','🍓','🍎','🍑'],
+    target: '🍎'
+  },
+  {
+    prompt: 'Select all tiles that contain a <strong>₿ Bitcoin</strong>',
+    emoji: ['₿','💎','₿','💰','🪙','₿','💳','💵','₿'],
+    target: '₿'
+  },
+  {
+    prompt: 'Select all tiles that contain a <strong>🔒 Lock</strong>',
+    emoji: ['🔑','🔒','🗝️','🔒','🛡️','🔒','⚔️','🔐','🔒'],
+    target: '🔒'
+  },
+];
+
+let currentChallenge = null;
+let selectedTiles = new Set();
+
+function loadCaptcha() {
+  selectedTiles.clear();
+  document.getElementById('captcha-error').textContent = '';
+  const ch = CAPTCHA_CHALLENGES[Math.floor(Math.random() * CAPTCHA_CHALLENGES.length)];
+  // shuffle emoji
+  const emojis = [...ch.emoji].sort(() => Math.random() - 0.5);
+  currentChallenge = { ...ch, emojis };
+
+  document.getElementById('captcha-prompt').innerHTML = ch.prompt;
+  const correctCount = emojis.filter(e => e === ch.target).length;
+  document.getElementById('captcha-hint').textContent = correctCount + ' correct tile' + (correctCount !== 1 ? 's' : '');
+
+  const grid = document.getElementById('captcha-grid');
+  grid.innerHTML = '';
+  emojis.forEach((em, i) => {
+    const tile = document.createElement('div');
+    tile.className = 'captcha-tile';
+    tile.textContent = em;
+    tile.dataset.index = i;
+    tile.onclick = () => toggleTile(tile, i);
+    grid.appendChild(tile);
+  });
+}
+
+function toggleTile(tile, idx) {
+  if (selectedTiles.has(idx)) {
+    selectedTiles.delete(idx);
+    tile.classList.remove('selected');
+  } else {
+    selectedTiles.add(idx);
+    tile.classList.add('selected');
+  }
+  document.getElementById('captcha-error').textContent = '';
+}
+
+function verifyCaptcha() {
+  if (!currentChallenge) return;
+  const { emojis, target } = currentChallenge;
+
+  const correctIdxs = new Set(emojis.reduce((acc, e, i) => { if (e === target) acc.push(i); return acc; }, []));
+  const allCorrect = [...correctIdxs].every(i => selectedTiles.has(i));
+  const noWrong = [...selectedTiles].every(i => correctIdxs.has(i));
+
+  if (allCorrect && noWrong && selectedTiles.size > 0) {
+    // Animate success then proceed to 2FA
+    const grid = document.getElementById('captcha-grid');
+    grid.style.opacity = '0.4';
+    document.getElementById('captcha-error').style.color = 'var(--green)';
+    document.getElementById('captcha-error').textContent = '✓ Verified — proceeding…';
+    setTimeout(() => {
+      grid.style.opacity = '';
+      showCaptchaStep(false);
+      document.getElementById('login-step2').style.display = '';
+      setTimeout(() => {
+        const inputs = document.querySelectorAll('.twofa-digit');
+        if (inputs[0]) inputs[0].focus();
+      }, 100);
+      init2FAInputs();
+    }, 700);
+  } else {
+    // Shake wrong tiles
+    document.querySelectorAll('.captcha-tile').forEach((tile, i) => {
+      if (selectedTiles.has(i) && !correctIdxs.has(i)) {
+        tile.classList.add('wrong');
+        setTimeout(() => tile.classList.remove('wrong'), 400);
+      }
+    });
+    document.getElementById('captcha-error').style.color = 'var(--red)';
+    if (selectedTiles.size === 0) {
+      document.getElementById('captcha-error').textContent = 'Please select at least one tile.';
+    } else {
+      document.getElementById('captcha-error').textContent = 'Incorrect — try again or refresh for a new challenge.';
+    }
+  }
+}
+
+function showCaptchaStep(show) {
+  document.getElementById('login-captcha').style.display = show ? '' : 'none';
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  // Show CAPTCHA before 2FA
+  document.getElementById('login-step1').style.display = 'none';
+  document.getElementById('login-step2').style.display = 'none';
+  document.getElementById('login-forgot').style.display = 'none';
+  showCaptchaStep(true);
+  loadCaptcha();
+}
+function showLoginStep1() {
+  document.getElementById('login-step1').style.display = '';
+  document.getElementById('login-step2').style.display = 'none';
+  document.getElementById('login-forgot').style.display = 'none';
+  showCaptchaStep(false);
+}
+function showForgot() {
+  document.getElementById('login-step1').style.display = 'none';
+  document.getElementById('login-step2').style.display = 'none';
+  document.getElementById('login-forgot').style.display = '';
+}
+function handleForgot(e) {
+  e.preventDefault();
+  toast('✉', 'Reset link sent — check your email');
+  setTimeout(() => showLoginStep1(), 1200);
+}
+function complete2FA() {
+  const digits = [...document.querySelectorAll('.twofa-digit')].map(i => i.value).join('');
+  if (digits.length < 6) { toast('⚠', 'Enter all 6 digits'); return; }
+  localStorage.setItem('bv_auth','1');
+  renderNav();
+  showPage('wallet');
+  toast('✓', 'Vault unlocked');
+}
+function init2FAInputs() {
+  const inputs = [...document.querySelectorAll('.twofa-digit')];
+  inputs.forEach((inp, i) => {
+    inp.value = '';
+    inp.oninput = () => {
+      inp.value = inp.value.replace(/[^0-9]/g,'').slice(-1);
+      if (inp.value && i < inputs.length - 1) inputs[i+1].focus();
+      if (inputs.every(x => x.value)) complete2FA();
+    };
+    inp.onkeydown = (e) => {
+      if (e.key === 'Backspace' && !inp.value && i > 0) inputs[i-1].focus();
+    };
+  });
+}
+function logout() {
+  localStorage.removeItem('bv_auth');
+  renderNav();
+  showPage('home');
+  toast('↗', 'Disconnected');
+}
+function renderNav() {
+  const el = document.getElementById('nav-auth');
+  el.innerHTML = isLoggedIn()
+    ? `<button class="btn-sm" onclick="logout()">Disconnect</button>`
+    : `<button class="btn-primary" onclick="showPage('login')">Connect</button>`;
+}
+
+// ── VAULT TABS ──
+function switchVaultTab(tab) {
+  document.getElementById('panel-deposit').style.display = tab === 'deposit' ? '' : 'none';
+  document.getElementById('panel-withdraw').style.display = tab === 'withdraw' ? '' : 'none';
+  document.getElementById('tab-deposit').className = 'vault-tab' + (tab === 'deposit' ? ' active' : '');
+  document.getElementById('tab-withdraw').className = 'vault-tab' + (tab === 'withdraw' ? ' active' : '');
+}
+
+// ── COPY ──
+function copyAddr() {
+  navigator.clipboard.writeText('bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh').catch(()=>{});
+  toast('📋', 'Address copied');
+}
+
+// ── TOAST ──
+function toast(icon, msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-icon').textContent = icon;
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── SWAP ──
+function calcSwap() {
+  const val = parseFloat(document.getElementById('swap-in').value) || 1000;
+  const fee = 0.001;
+  const btc = (val * (1 - fee)) / BTC_PRICE;
+  document.getElementById('swap-out').textContent = btc.toFixed(6);
+  document.getElementById('swap-rate').textContent = '$' + BTC_PRICE.toLocaleString();
+}
+
+// ── WITHDRAW FEE ──
+function calcWdFee() {
+  const amt = parseFloat(document.getElementById('wd-amount').value) || 0;
+  const fee = 0.00002;
+  const net = Math.max(0, amt - fee);
+  document.getElementById('wd-receive').textContent = net > 0 ? net.toFixed(5) + ' BTC' : '—';
+}
+function handleWithdraw(e) {
+  e.preventDefault();
+  const ref = 'BV-' + Math.random().toString(36).slice(2,6).toUpperCase() + '-' + Math.floor(Math.random()*900000+100000);
+  const panel = document.getElementById('panel-withdraw');
+  panel.innerHTML = `
+    <div style="max-width:480px;text-align:center;padding:20px 0">
+      <div style="width:56px;height:56px;border-radius:16px;background:rgba(245,130,31,0.1);border:1px solid rgba(245,130,31,0.25);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 24px">&#x23F3;</div>
+      <h3 style="font-size:22px;font-weight:700;letter-spacing:-0.5px;margin-bottom:10px">Transfer On Hold</h3>
+      <p style="font-size:14px;color:var(--muted2);line-height:1.7;margin-bottom:28px">Your withdrawal has been received and is under a <strong style="color:var(--text)">24–48 hour security review</strong>. You will be notified once approved and processed.</p>
+      <div style="background:rgba(0,0,0,0.35);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:28px">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Reference Number</div>
+        <div style="font-family:'DM Mono',monospace;font-size:18px;font-weight:600;color:var(--orange)">${ref}</div>
+      </div>
+      <p style="font-size:12px;color:var(--muted)">Keep your reference number for support inquiries.</p>
+    </div>
+  `;
+}
+
+// ── ORDER BOOK ──
+function updateOrderBook() {
+  const asks = document.getElementById('asks');
+  const bids = document.getElementById('bids');
+  if (!asks || !bids) return;
+
+  const baseAsk = BTC_PRICE + 8;
+  const baseBid = BTC_PRICE - 8;
+
+  let asksHTML = '';
+  let bidsHTML = '';
+  for (let i = 0; i < 9; i++) {
+    const askP = (baseAsk + i * (6 + Math.random() * 8)).toFixed(2);
+    const askQ = (Math.random() * 0.8 + 0.02).toFixed(4);
+    const bidP = (baseBid - i * (6 + Math.random() * 8)).toFixed(2);
+    const bidQ = (Math.random() * 0.8 + 0.02).toFixed(4);
+    asksHTML += `<div class="ob-row ask"><span>$${askP}</span><span>${askQ}</span></div>`;
+    bidsHTML += `<div class="ob-row bid"><span>$${bidP}</span><span>${bidQ}</span></div>`;
+  }
+  asks.innerHTML = asksHTML;
+  bids.innerHTML = bidsHTML;
+
+  const spread = (baseAsk - baseBid).toFixed(2);
+  const sEl = document.getElementById('ob-spread');
+  if (sEl) sEl.textContent = `Spread: $${spread} (${((spread / BTC_PRICE) * 100).toFixed(4)}%)`;
+}
+
+// ── PRICE SIMULATION ──
+function simulatePrice() {
+  const delta = (Math.random() - 0.495) * 40;
+  BTC_PRICE = Math.max(60000, Math.min(70000, BTC_PRICE + delta));
+
+  const fmt = '$' + BTC_PRICE.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  ['hero-btc-price', 'mkt-btc-price'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = fmt;
+  });
+  document.getElementById('swap-rate').textContent = '$' + Math.round(BTC_PRICE).toLocaleString();
+}
+
+// ── TICKER ──
+const TICKERS = [
+  { name: 'BTC/USD', change: '+2.45%', up: true },
+  { name: 'ETH/USD', change: '+1.12%', up: true },
+  { name: 'SOL/USD', change: '-0.83%', up: false },
+  { name: 'BNB/USD', change: '+0.54%', up: true },
+  { name: 'XRP/USD', change: '-1.20%', up: false },
+  { name: 'ADA/USD', change: '+3.01%', up: true },
+];
+function buildTicker() {
+  const prices = [BTC_PRICE, 3124.50, 178.32, 612.10, 0.6234, 0.4821];
+  const inner = document.getElementById('ticker-inner');
+  if (!inner) return;
+  let html = '';
+  const items = [...TICKERS, ...TICKERS];
+  items.forEach((t, i) => {
+    const p = prices[i % prices.length];
+    const cls = t.up ? 'up' : 'down';
+    html += `<div class="ticker-item">
+      <span class="ticker-name">${t.name}</span>
+      <span class="ticker-price mono">$${p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
+      <span class="ticker-change ${cls}">${t.change}</span>
+    </div>`;
+  });
+  inner.innerHTML = html;
+}
+
+// ── TX HISTORY ──
+const TXS = [
+  { type: 'buy', label: 'Bitcoin Purchase', date: 'May 14, 2026', amount: '+0.05412 BTC', usd: '+$3,480.00' },
+  { type: 'sell', label: 'Bitcoin Sale', date: 'May 12, 2026', amount: '-0.02100 BTC', usd: '-$1,348.00' },
+  { type: 'buy', label: 'Bitcoin Purchase', date: 'May 9, 2026', amount: '+0.08900 BTC', usd: '+$5,712.00' },
+  { type: 'buy', label: 'Bitcoin Purchase', date: 'May 2, 2026', amount: '+0.04200 BTC', usd: '+$2,693.00' },
+  { type: 'sell', label: 'Bitcoin Sale', date: 'Apr 28, 2026', amount: '-0.01500 BTC', usd: '-$962.00' },
+];
+function buildTxHistory() {
+  const el = document.getElementById('tx-history');
+  if (!el) return;
+  el.innerHTML = TXS.map(t => `
+    <div class="tx-row">
+      <div class="tx-left">
+        <div class="tx-icon ${t.type}">${t.type === 'buy' ? '↓' : '↑'}</div>
+        <div>
+          <div class="tx-type">${t.label}</div>
+          <div class="tx-date">${t.date}</div>
+        </div>
+      </div>
+      <div class="tx-right">
+        <div class="tx-amount ${t.type === 'buy' ? 'up' : 'down'}">${t.amount}</div>
+        <div class="tx-usd">${t.usd}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── CHART ──
+function initChart() {
+  buildTxHistory();
+  const canvas = document.getElementById('portfolioChart');
+  if (!canvas) return;
+  if (chartInstance) chartInstance.destroy();
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 180);
+  grad.addColorStop(0, 'rgba(245,130,31,0.15)');
+  grad.addColorStop(1, 'rgba(245,130,31,0)');
+  chartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['May 8','May 9','May 10','May 11','May 12','May 13','May 14'],
+      datasets: [{
+        data: [10800, 12200, 11600, 12900, 11900, 13100, 12450],
+        borderColor: '#F5821F',
+        borderWidth: 2.5,
+        tension: 0.45,
+        fill: true,
+        backgroundColor: grad,
+        pointRadius: 0,
+        pointHoverRadius: 5,
+        pointHoverBackgroundColor: '#F5821F',
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(13,16,23,0.95)',
+          borderColor: 'rgba(255,255,255,0.1)',
+          borderWidth: 1,
+          titleColor: 'rgba(255,255,255,0.5)',
+          bodyColor: '#fff',
+          padding: 12,
+          displayColors: false,
+          callbacks: {
+            label: ctx => '$' + ctx.parsed.y.toLocaleString()
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: 'rgba(255,255,255,0.3)', font: { size: 11, family: 'DM Mono' } },
+          border: { display: false }
+        },
+        y: {
+          position: 'right',
+          grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+          ticks: {
+            color: 'rgba(255,255,255,0.3)',
+            font: { size: 11, family: 'DM Mono' },
+            callback: v => '$' + (v/1000).toFixed(0) + 'k'
+          },
+          border: { display: false }
+        }
+      }
+    }
+  });
+}
+
+// ── INIT ──
+window.onload = () => {
+  renderNav();
+  buildTicker();
+  setInterval(updateOrderBook, 1600);
+  setInterval(simulatePrice, 3000);
+  setInterval(buildTicker, 4000);
+  updateOrderBook();
+  calcSwap();
+};
+</script>
+</body>
+</html>
