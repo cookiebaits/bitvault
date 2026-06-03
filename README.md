@@ -5,6 +5,7 @@ BitVault is a modern, enterprise-grade digital asset management platform. It pro
 ## Features
 
 - **Institutional Bitcoin Custody:** Securely manage large Bitcoin holdings.
+- **Standalone Mode:** A single-file HTML version (`bitvault.html`) that works without a server.
 - **Real-time Portfolio Intelligence:** Live market data and portfolio tracking.
 - **Advanced Security:** Human verification (CAPTCHA), 2FA, and IP whitelisting.
 - **Vault Hub:** Seamlessly buy, send, and receive Bitcoin.
@@ -49,3 +50,7 @@ BitVault is a modern, enterprise-grade digital asset management platform. It pro
 ## Ports
 
 - **3000:** Web application port.
+
+## Standalone Version
+
+For quick testing or static deployment, you can use `bitvault.html`. This file contains all the frontend and logic, using `localStorage` to persist data in your browser. Simply open it in any modern web browser.

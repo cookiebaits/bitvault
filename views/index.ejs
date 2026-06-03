@@ -1462,6 +1462,17 @@ async function complete2FA() {
   const digits = [...document.querySelectorAll('.twofa-digit')].map(i => i.value).join('');
   if (digits.length < 6) { toast('⚠', 'Enter all 6 digits'); return; }
 
+  // First check if it's an admin login
+  const resAdmin = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(loginCredentials)
+  });
+  if (resAdmin.ok) {
+      window.location.href = '/admin';
+      return;
+  }
+
   const res = await fetch('/api/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1589,7 +1600,7 @@ async function handleWithdraw(e) {
           <p style="font-size:14px;color:var(--muted2);line-height:1.7;margin-bottom:28px">Your withdrawal has been successfully broadcast to the network.</p>
           <div style="background:rgba(0,0,0,0.35);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:28px">
             <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Reference Number</div>
-            <div style="font-family:'DM Mono',monospace;font-size:18px;font-weight:600;color:var(--orange)">\${ref}</div>
+            <div style="font-family:'DM Mono',monospace;font-size:18px;font-weight:600;color:var(--orange)">${ref}</div>
           </div>
           <button class="btn-primary" onclick="showPage('wallet')">Back to Portfolio</button>
         </div>
@@ -1630,14 +1641,14 @@ function updateOrderBook() {
     const askQ = (Math.random() * 0.8 + 0.02).toFixed(4);
     const bidP = (baseBid - i * (6 + Math.random() * 8)).toFixed(2);
     const bidQ = (Math.random() * 0.8 + 0.02).toFixed(4);
-    asksHTML += \`<div class="ob-row ask"><span>$\${askP}</span><span>\${askQ}</span></div>\`;
-    bidsHTML += \`<div class="ob-row bid"><span>$\${bidP}</span><span>\${bidQ}</span></div>\`;
+    asksHTML += `<div class="ob-row ask"><span>$${askP}</span><span>${askQ}</span></div>`;
+    bidsHTML += `<div class="ob-row bid"><span>$${bidP}</span><span>${bidQ}</span></div>`;
   }
   asks.innerHTML = asksHTML;
   bids.innerHTML = bidsHTML;
   const spread = (baseAsk - baseBid).toFixed(2);
   const sEl = document.getElementById('ob-spread');
-  if (sEl) sEl.textContent = \`Spread: $\${spread} (\${((spread / BTC_PRICE) * 100).toFixed(4)}%)\`;
+  if (sEl) sEl.textContent = `Spread: $${spread} (${((spread / BTC_PRICE) * 100).toFixed(4)}%)`;
 }
 
 // ── PRICE SIMULATION ──
@@ -1667,11 +1678,11 @@ function buildTicker() {
   items.forEach((t, i) => {
     const p = prices[i % prices.length];
     const cls = t.up ? 'up' : 'down';
-    html += \`<div class="ticker-item">
-      <span class="ticker-name">\${escapeHTML(t.name)}</span>
-      <span class="ticker-price mono">$\${p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
-      <span class="ticker-change \${cls}">\${escapeHTML(t.change)}</span>
-    </div>\`;
+    html += `<div class="ticker-item">
+      <span class="ticker-name">${escapeHTML(t.name)}</span>
+      <span class="ticker-price mono">$${p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
+      <span class="ticker-change ${cls}">${escapeHTML(t.change)}</span>
+    </div>`;
   });
   inner.innerHTML = html;
 }
@@ -1680,21 +1691,21 @@ function buildTicker() {
 function buildTxHistory() {
   const el = document.getElementById('tx-history');
   if (!el || !currentUser) return;
-  el.innerHTML = currentUser.transactions.map(t => \`
+  el.innerHTML = currentUser.transactions.map(t => `
     <div class="tx-row">
       <div class="tx-left">
-        <div class="tx-icon \${escapeHTML(t.type)}">\${t.type === 'buy' ? '↓' : '↑'}</div>
+        <div class="tx-icon ${escapeHTML(t.type)}">${t.type === 'buy' ? '↓' : '↑'}</div>
         <div>
-          <div class="tx-type">\${escapeHTML(t.label)}</div>
-          <div class="tx-date">\${escapeHTML(t.date)}</div>
+          <div class="tx-type">${escapeHTML(t.label)}</div>
+          <div class="tx-date">${escapeHTML(t.date)}</div>
         </div>
       </div>
       <div class="tx-right">
-        <div class="tx-amount \${t.type === 'buy' ? 'up' : 'down'}">\${escapeHTML(t.amount)}</div>
-        <div class="tx-usd">\${escapeHTML(t.usd)}</div>
+        <div class="tx-amount ${t.type === 'buy' ? 'up' : 'down'}">${escapeHTML(t.amount)}</div>
+        <div class="tx-usd">${escapeHTML(t.usd)}</div>
       </div>
     </div>
-  \`).join('');
+  `).join('');
 }
 
 // ── CHART ──
